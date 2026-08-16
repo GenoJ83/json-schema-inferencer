@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "json-schema-inferencer"
+version = "1.0.0"
+description = "JSONSchema Draft-07 generator from streaming JSON payloads with union & format deduction"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+schema-infer = "src.cli:main"
