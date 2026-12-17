@@ -1,0 +1,10 @@
+name: Bug Report
+description: Report a reproducible CLI or parser bug
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+    validations:
+      required: true
