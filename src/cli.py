@@ -5,6 +5,7 @@ import argparse
 import json
 import pathlib
 import sys
+from typing import Any
 
 from src import __version__
 from src.engine.inferencer import JsonSchemaInferencer
@@ -31,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     records = JsonStreamParser.parse_file(args.input)
     if args.validate_against:
         schema = json.loads(pathlib.Path(args.validate_against).read_text(encoding="utf-8"))
-        all_errors = []
+        all_errors: list[dict[str, Any]] = []
         for idx, rec in enumerate(records):
             errs = JsonSchemaInferencer.validate_record(rec, schema)
             if errs:
